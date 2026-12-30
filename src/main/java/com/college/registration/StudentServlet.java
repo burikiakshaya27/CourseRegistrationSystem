@@ -1,0 +1,3 @@
+package com.college.registration;
+import jakarta.servlet.annotation.WebServlet; import jakarta.servlet.http.*; import java.io.IOException;
+@WebServlet("/add-student") public class StudentServlet extends HttpServlet { protected void doPost(HttpServletRequest q,HttpServletResponse r)throws IOException{q.setCharacterEncoding("UTF-8");String m;try{m=DB.addStudent(Integer.parseInt(q.getParameter("id")),q.getParameter("name").trim(),q.getParameter("department").trim());}catch(Exception e){m="Please enter valid student details.";}q.getSession().setAttribute("message",m);r.sendRedirect(q.getContextPath()+"/");} }

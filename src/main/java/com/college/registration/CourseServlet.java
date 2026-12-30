@@ -1,0 +1,3 @@
+package com.college.registration;
+import jakarta.servlet.annotation.WebServlet; import jakarta.servlet.http.*; import java.io.IOException;
+@WebServlet("/add-course") public class CourseServlet extends HttpServlet { protected void doPost(HttpServletRequest q,HttpServletResponse r)throws IOException{q.setCharacterEncoding("UTF-8");String m;try{String code=q.getParameter("code").trim(),title=q.getParameter("title").trim();int capacity=Integer.parseInt(q.getParameter("capacity"));if(code.isBlank()||title.isBlank()||capacity<1)m="Enter valid course details and a positive capacity.";else m=DB.addCourse(code,title,capacity);}catch(Exception e){m="Please enter valid course details.";}q.getSession().setAttribute("message",m);r.sendRedirect(q.getContextPath()+"/");} }

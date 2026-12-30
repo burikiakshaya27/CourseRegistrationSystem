@@ -1,0 +1,4 @@
+package com.college.registration;
+import java.util.*;
+/** Database-backed access layer retained under the original class name for the JSP. */
+public class RegistrationStore { public static List<Student> students=DB.students(); public static List<Course> courses=DB.courses(); public static Course findCourse(String code){return DB.findCourse(code);} public static long count(String code){return DB.count(code);} public static Map<Integer,Set<String>> registrations(){Map<Integer,Set<String>> m=new HashMap<>();for(Student s:DB.students())m.put(s.getId(),DB.registrationsFor(s.getId()));return m;} public static long total(){return DB.totalRegistrations();} public static String register(int id,String code){return DB.register(id,code);} public static String drop(int id,String code){return DB.drop(id,code);} }
